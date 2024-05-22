@@ -2,11 +2,11 @@
 
 ## 配置文件 config.properties，选项（11）
 #### `soundAssetsPath`
-{youFolder}\Ori and the Will of the Wisps\oriwotw_Data\StreamingAssets\Audio\GeneratedSoundBanks\Windows
+{安装目录}\Ori and the Will of the Wisps\oriwotw_Data\StreamingAssets\Audio\GeneratedSoundBanks\Windows
 
-包含：wem bnk 资源文件所在的目录（游戏目录）
+包含：wem bnk 资源文件所在的目录（游戏音频资源目录）
 
-包含：SoundbanksInfo.json 文件所在的目录
+包含：SoundbanksInfo.json、SoundbanksInfo.xml 文件所在的目录
 
 ---
 #### `buildPath` 
@@ -18,7 +18,7 @@
 #### `id`（默认 true）
 bool 值，是否在文件的前面加上 id 编号。编号是从 SoundbanksInfo.json 中获取的。
 
-加上 id 只后重名的文件不会覆盖，也就是说有的文件虽然是一样的，但是 id 编号不同。（确保文件数量的完整性）
+加上 id 之后重名的文件不会覆盖，也就是说有的文件虽然是一样的，但是 id 编号不同。（确保文件数量的完整性）
 
 ---
 #### `newType`（默认 true）
@@ -44,7 +44,7 @@ bnkextr.exe 工具所在路径
 
 ---
 #### `logPath`
-日志保存路径，每个大的类目都独自有一个目录。里面吧包含 5 个 日志文件。
+日志保存路径，每个大的类目都独自有一个目录。里面包含 5 个 日志文件。
 
 1. Success 成功的日志（控制台输出的）
 2. successDetail 成功的详细日志
@@ -66,7 +66,7 @@ bnkextr.exe 工具所在路径
 ```shell
 # 同步
 node index.js wem
-# 异步
+# 或者异步
 node index.js wem promise
 ```
 4. 获取音效文件，输入命令：
@@ -89,7 +89,7 @@ node index.js bnk
 1. 可以同时运行 wem 和 bnk（注意磁盘占用率，因为是高 IO 操作）
 2. 推荐运行：先 wem，再 bnk（反之）
 3. 同步运行占用系统资源少，只是运行比较慢。
-4. 本工具获取到所有的音频、音效文件。不包含游戏内的 100%。因为也不知游戏里有多少。
-5. 有一些 ogg 文件会有播放失败（显示文件已损坏，未解决。可能是工具不能正确解码导致）
-
----
+4. 本工具获取到所有的音频、音效文件。不包含游戏内的 100%。因为也不知游戏里有多少。（不包含 100%，也包含大部分了）
+5. 有一些 ogg 文件会有播放失败
+    - 显示文件已损坏，未解决。可能是工具不能正确解码导致
+    - 可以复制文件的名称，或者前面的 id。在 SoundbanksInfo.xml 文件中搜索到，文件对应的所属的 wem 或者 bnk 文件。
