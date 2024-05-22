@@ -1,1 +1,1 @@
-Welcome to the GetOWotWSound wiki!
+# TODO: init
